@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="FilesSearcher.MainPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="using:FilesSearcher"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:c="using:CommunityToolkit.WinUI.Controls"
+    mc:Ignorable="d"
+    xmlns:u="using:CommunityToolkit.WinUI"
+    xmlns:vm="using:FilesSearcher.ViewModels"
+    ScrollViewer.VerticalScrollMode="Enabled"
+    DataContext="{x:Bind ViewModel}">
+
+    <ScrollViewer>
+        <Grid Margin="36, 8, 36, 12" RowSpacing="8" ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition/>
+                <ColumnDefinition Width="auto"/>
+            </Grid.ColumnDefinitions>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+                <RowDefinition Height="auto"/>
+            </Grid.RowDefinitions>
+
+            <StackPanel Orientation="Horizontal" Spacing="12">
+                <ProgressRing IsIndeterminate="True" Width="24" Height="24" Visibility="{Binding IsLoading}"/>
+                <TextBlock Text="Search output" Style="{ThemeResource BodyLargeTextBlockStyle}" VerticalAlignment="Center"/>
+            </StackPanel>
+
+            <TextBox Grid.Row="1" Text="{Binding SearchPattern, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" PlaceholderText="Pattern (e.g. *.txt, file.??t or file.txt)" IsSpellCheckEnabled="False"/>
+
+            <Button Grid.Row="1" Content="{Binding SearchButtonText, Mode=OneWay}" Grid.Column="1" Width="200" VerticalAlignment="Stretch" IsEnabled="{Binding CanSearch}" Command="{Binding CurrentSearchCommand}" CommandParameter="{Binding ElementName=excludedDrivesListView}"/>
+
+            <ListView x:Name="outputListView" Height="360" ItemsSource="{Binding Logs}" CornerRadius="4" BorderThickness="1" BorderBrush="{ThemeResource CardStrokeColorDefault}" Grid.ColumnSpan="2" Grid.Row="2">
+                <ListView.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Orientation="Horizontal" Spacing="8" Padding="0, 8">
+                            <TextBlock Text="{Binding Time}" VerticalAlignment="Center"/>
+                            <TextBlock Text="{Binding Message}" IsTextSelectionEnabled="{Binding CanSelectText}" Foreground="{Binding Severity, Converter={StaticResource EnumToColorConverter}}" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+                
+                <ListView.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <ItemsStackPanel ItemsUpdatingScrollMode="KeepLastItemInView"/>
+                    </ItemsPanelTemplate>
+                </ListView.ItemsPanel>
+            </ListView>
+
+            <TextBlock Grid.Row="2" Grid.ColumnSpan="2" x:Name="emptyOutputText" Text="Output is empty" Visibility="{Binding HasNoOutput}" Style="{ThemeResource SubheaderTextBlockStyle}" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+
+            <StackPanel Spacing="8" Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="Clear output" Command="{Binding ClearOutputCommand}"/>
+            </StackPanel>
+
+            <StackPanel Spacing="8" Grid.Row="4" Grid.ColumnSpan="2">
+                <TextBlock Text="Search setup" Style="{ThemeResource BodyLargeTextBlockStyle}"/>
+
+                <c:Segmented HorizontalAlignment="Stretch" SelectedIndex="{Binding CurrentSearchMode, Mode=TwoWay}">
+                    <c:SegmentedItem Content="Find multiple files"/>
+                    <c:SegmentedItem Content="Find single file"/>
+                </c:Segmented>
+
+                <StackPanel Spacing="-1">
+                    <c:SettingsCard Header="Match casing" HeaderIcon="FontSize" CornerRadius="8,8,0,0" Description="If enabled sought files names will match search text casing">
+                        <ToggleSwitch OffContent="Case insensitive" OnContent="Case sensitive" IsOn="{Binding IsCaseSensitive, Mode=TwoWay}"/>
+                    </c:SettingsCard>
+
+                    <c:SettingsCard Header="Ignore drives" Description="Does not include selected drives into file searching process" CornerRadius="0,0,8,8">
+                        <c:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#xE8CD;"/>
+                        </c:SettingsCard.HeaderIcon>
+
+                        <DropDownButton Content="Exclude drives">
+                            <DropDownButton.Flyout>
+                                <Flyout>
+                                    <ListView x:Name="excludedDrivesListView" SelectionMode="Multiple" ItemsSource="{Binding Drives}" Margin="-14, -12">
+                                        <ListView.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock>
+                                                    <Run Text="{Binding}"/>
+                                                    <Run Text="drive"/>
+                                                </TextBlock>
+                                            </DataTemplate>
+                                        </ListView.ItemTemplate>
+                                    </ListView>
+                                </Flyout>
+                            </DropDownButton.Flyout>
+                        </DropDownButton>
+                    </c:SettingsCard>
+                </StackPanel>
+            </StackPanel>
+        </Grid>
+    </ScrollViewer>
+</Page>

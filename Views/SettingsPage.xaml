@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Page
+    x:Class="FilesSearcher.Views.SettingsPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FilesSearcher.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    xmlns:vm="using:FilesSearcher.ViewModels"
+    xmlns:cm="using:CommunityToolkit.WinUI.Controls"
+    d:DataContext="{d:DesignInstance Type=vm:SettingsPageViewModel}">
+
+    <ScrollViewer Padding="36, 8, 36, 12">
+        <StackPanel Spacing="16">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Appearance" Style="{ThemeResource SubtitleTextBlockStyle}"/>
+
+                <TextBlock Text="Set how application should look"/>
+
+                <cm:SettingsCard Header="Dark theme enabled" Description="Changes theme to dark if enabled">
+                    <cm:SettingsCard.HeaderIcon>
+                        <FontIcon Glyph="&#xE793;"/>
+                    </cm:SettingsCard.HeaderIcon>
+
+                    <ToggleSwitch IsOn="{Binding DarkThemeEnabled, Mode=TwoWay}"/>
+                </cm:SettingsCard>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Search results" Style="{ThemeResource SubtitleTextBlockStyle}"/>
+
+                <TextBlock Text="Configure log limits and check directory path"/>
+
+                <StackPanel Spacing="-1">
+                    <cm:SettingsCard Header="Searching results path" CornerRadius="4,4,0,0" Command="{StaticResource OpenFileCommand}" CommandParameter="{Binding DirectoryPath}" IsClickEnabled="True" Description="Directory with saved log files" MaxHeight="70">
+                        <cm:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#xF12B;"/>
+                        </cm:SettingsCard.HeaderIcon>
+                    </cm:SettingsCard>
+
+                    <cm:SettingsCard HeaderIcon="OpenFile" CornerRadius="0,0,4,4" Command="{StaticResource OpenFileCommand}" CommandParameter="{Binding OperationsFilePath}" IsClickEnabled="True" Header="Open operations file" Description="Stores all operations data"/>
+                </StackPanel>
+
+                <StackPanel Spacing="-1">
+                    <cm:SettingsCard Header="Memory capacity" MaxHeight="80" CornerRadius="4, 4, 0, 0" Description="Maximum amount of memory (in megabytes) can be used for searching logs. Previous largest files will be deleted when exceed limit. Default value is 0 (no limit)">
+                        <cm:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#x1F4BF;"/>
+                        </cm:SettingsCard.HeaderIcon>
+
+                        <NumberBox Minimum="0" Width="100" PlaceholderText="Amount..." Text="{Binding MaxLogsMemory, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </cm:SettingsCard>
+
+                    <cm:SettingsCard Header="Logs cap" MaxHeight="80" CornerRadius="0, 0, 4, 4" Description="Maximum amount of logs. Latest files will be deleted when exceed limit. Default value is 0 (no limit)">
+                        <cm:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#x1F5C3;"/>
+                        </cm:SettingsCard.HeaderIcon>
+
+                        <NumberBox Minimum="0" Width="100" PlaceholderText="Amount..." Text="{Binding MaxLogs, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"/>
+                    </cm:SettingsCard>
+                </StackPanel>
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="About" Style="{ThemeResource SubtitleTextBlockStyle}"/>
+
+                <TextBlock Text="Contains application information"/>
+
+                <cm:SettingsCard Header="Files searcher" Description="{Binding Version}">
+                    <cm:SettingsCard.HeaderIcon>
+                        <BitmapIcon UriSource="/Assets/AppIcon.ico" ShowAsMonochrome="False"/>
+                    </cm:SettingsCard.HeaderIcon>
+                </cm:SettingsCard>
+
+                <StackPanel Spacing="-1">
+                    <cm:SettingsCard Header="Author : KonTuk9" Description="GitHub account link" Command="{StaticResource NavigateUriCommand}" CommandParameter="https://github.com/KonTuk9" IsClickEnabled="True" CornerRadius="4, 4, 0, 0">
+                        <cm:SettingsCard.HeaderIcon>
+                            <ImageIcon Source="https://avatars.githubusercontent.com/u/193798849"/>
+                        </cm:SettingsCard.HeaderIcon>
+                    </cm:SettingsCard>
+                    <cm:SettingsCard Header="Project source" Command="{StaticResource NavigateUriCommand}" CommandParameter="https://github.com/KonTuk9/FilesSearcher" Description="Github repository link" IsClickEnabled="True" CornerRadius="0">
+                        <cm:SettingsCard.HeaderIcon>
+                            <FontIcon Glyph="&#xE943;"/>
+                        </cm:SettingsCard.HeaderIcon>
+                    </cm:SettingsCard>
+                    <cm:SettingsExpander Header="Dependencies" Description="Packages used for this application" CornerRadius="0, 0, 4, 4">
+                        <cm:SettingsExpander.HeaderIcon>
+                            <FontIcon Glyph="&#xE7B8;"/>
+                        </cm:SettingsExpander.HeaderIcon>
+
+                        <cm:SettingsExpander.ItemsFooter>
+                            <StackPanel Spacing="8" Padding="12, 16">
+                                <HyperlinkButton Content="WinUI 3" NavigateUri="https://learn.microsoft.com/en-us/windows/apps/winui/winui3/"/>
+                                <HyperlinkButton Content="Community Toolkit" NavigateUri="https://github.com/communitytoolkit"/>
+                                <HyperlinkButton Content="Microsoft dependency injection" NavigateUri="https://www.nuget.org/packages/microsoft.extensions.dependencyinjection/"/>
+                                <HyperlinkButton Content="Newtonsoft Json" NavigateUri="https://www.newtonsoft.com/json"/>
+                                <HyperlinkButton Content="Dynamic Data" NavigateUri="https://github.com/reactivemarbles/DynamicData"/>
+                            </StackPanel>
+                        </cm:SettingsExpander.ItemsFooter>
+                    </cm:SettingsExpander>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

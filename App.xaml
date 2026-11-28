@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Application
+    x:Class="FilesSearcher.App"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:FilesSearcher"
+    xmlns:cnv="using:FilesSearcher.Converters"
+    xmlns:cmd="using:FilesSearcher.Commands">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <XamlControlsResources xmlns="using:Microsoft.UI.Xaml.Controls"/>
+            </ResourceDictionary.MergedDictionaries>
+
+            <cnv:EnumToColorConverter x:Key="EnumToColorConverter"/>
+            <cnv:EmptyObjectToBooleanConverter x:Key="EmptyObjectToBooleanConverter"/>
+            <cnv:EmptyStringToDisplayConverter x:Key="EmptyStringToDisplayConverter"/>
+
+            <cmd:CopyTextCommand x:Key="CopyTextCommand"/>
+            <cmd:OpenFileCommand x:Key="OpenFileCommand"/>
+            <cmd:OpenFilePropertiesCommand x:Key="OpenFilePropertiesCommand"/>
+            <cmd:ShowInExplorerCommand x:Key="ShowInExplorerCommand"/>
+            <cmd:NavigateUriCommand x:Key="NavigateUriCommand"/>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
